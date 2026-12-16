@@ -1941,7 +1941,6 @@
               </select>
               <div style="display:flex; gap:6px;">
                 <button id="btnExportCsv" class="btn btn-secondary btn-sm" type="button" title="Baixar ranking em CSV">CSV</button>
-                <button id="btnResetRanking" class="btn btn-danger-soft btn-sm" type="button" title="Limpar ranking local">Limpar</button>
               </div>
             </div>
 
@@ -3284,14 +3283,6 @@
 
         document.getElementById('rankingClassFilter').addEventListener('change', renderRanking);
         document.getElementById('btnExportCsv').addEventListener('click', exportRankingCsv);
-        document.getElementById('btnResetRanking').addEventListener('click', () => {
-          if (confirm('Deseja limpar todas as pontuações do Ranking da Turma neste navegador?')) {
-            state.ranking = [];
-            saveState();
-            renderRanking();
-            showToast('Ranking limpo', 'Pronto para novas pontuações da turma.');
-          }
-        });
 
         // Profile inputs
         document.getElementById('profileNameInput').addEventListener('input', e => {

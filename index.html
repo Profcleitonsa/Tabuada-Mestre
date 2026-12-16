@@ -159,7 +159,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px 16px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -173,6 +173,8 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
+      flex: 1 1 220px;
     }
 
     .brand-mark {
@@ -190,11 +192,15 @@
       flex-shrink: 0;
     }
 
+    .brand-text {
+      min-width: 0;
+    }
+
     .brand-text h1 {
       font-family: var(--font-display);
-      font-size: 1.35rem;
+      font-size: clamp(1.18rem, 3.5vw, 1.38rem);
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.2;
       letter-spacing: -0.015em;
     }
 
@@ -202,13 +208,15 @@
       font-size: 0.8rem;
       color: var(--ink-secondary);
       font-weight: 500;
+      line-height: 1.35;
     }
 
     .topbar-status {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
 
     .player-chip {
@@ -220,6 +228,8 @@
       border-radius: var(--radius-pill);
       padding: 5px 14px 5px 6px;
       transition: background var(--transition-fast), transform var(--transition-fast);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .player-chip:hover {
@@ -240,7 +250,9 @@
 
     .player-chip-info {
       text-align: left;
-      line-height: 1.2;
+      line-height: 1.25;
+      min-width: 0;
+      flex: 1;
     }
 
     .player-chip-name {
@@ -249,6 +261,14 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      min-width: 0;
+    }
+
+    #headerPlayerName {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
     }
 
     .level-pill {
@@ -260,10 +280,14 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: var(--radius-pill);
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .xp-mini-track {
+      display: block;
       width: 112px;
+      max-width: 100%;
       height: 6px;
       background: var(--bg-inset);
       border-radius: var(--radius-pill);
@@ -272,6 +296,7 @@
     }
 
     .xp-mini-fill {
+      display: block;
       height: 100%;
       background: var(--brand);
       border-radius: var(--radius-pill);
@@ -289,6 +314,8 @@
       padding: 8px 13px;
       border-radius: var(--radius-pill);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -300,6 +327,7 @@
       color: var(--ink-primary);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
       transition: background var(--transition-fast), transform var(--transition-fast);
     }
 
@@ -317,31 +345,35 @@
        NAVIGATION TABS
        ===================================================================== */
     .nav-tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 6px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
-      overflow-x: auto;
+      margin-bottom: 22px;
     }
 
     .nav-tab {
-      flex: 1;
-      min-width: 132px;
+      min-width: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 16px;
+      padding: 11px 14px;
       border-radius: 11px;
       font-weight: 700;
       font-size: 0.92rem;
+      line-height: 1.2;
       color: var(--ink-secondary);
       transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
-      white-space: nowrap;
+      text-align: center;
+    }
+
+    .nav-tab svg {
+      flex-shrink: 0;
     }
 
     .nav-tab:hover {
@@ -362,6 +394,8 @@
       border-radius: var(--radius-pill);
       background: rgba(0, 0, 0, 0.14);
       color: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-tab:not(.active) .nav-badge {
@@ -398,23 +432,30 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px 16px;
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
+    .section-head > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+
     .section-head h2 {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: clamp(1.22rem, 4.4vw, 1.55rem);
       font-weight: 700;
       letter-spacing: -0.015em;
-      line-height: 1.2;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
 
     .section-head p {
       color: var(--ink-secondary);
-      font-size: 0.92rem;
-      margin-top: 3px;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      line-height: 1.4;
     }
 
     .btn {
@@ -502,22 +543,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px 20px;
       margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
     .trail-progress-wrap {
-      flex: 1;
-      min-width: 240px;
+      flex: 1 1 220px;
+      min-width: 0;
     }
 
     .trail-progress-labels {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
       font-size: 0.86rem;
       font-weight: 700;
       margin-bottom: 8px;
+      line-height: 1.3;
     }
 
     .trail-progress-labels span:last-child {
@@ -533,7 +578,7 @@
 
     .trail-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(202px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(202px, 100%), 1fr));
       gap: 14px;
     }
 
@@ -722,15 +767,17 @@
 
     .equation-display {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 7vw, 4.1rem);
+      font-size: clamp(2.05rem, 9vw, 4.1rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin: 10px 0 22px;
+      flex-wrap: wrap;
+      gap: clamp(8px, 2.6vw, 14px);
+      margin: 10px 0 20px;
+      line-height: 1.15;
     }
 
     .eq-op {
@@ -738,8 +785,8 @@
     }
 
     .eq-slot {
-      min-width: 96px;
-      padding: 4px 16px;
+      min-width: clamp(68px, 22vw, 96px);
+      padding: 4px 14px;
       border-radius: 16px;
       background: var(--bg-inset);
       border: 2px dashed var(--border-strong);
@@ -1078,8 +1125,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px 12px;
       margin-bottom: 14px;
+    }
+
+    .quick-player-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quick-start-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-start-btn {
+      min-width: 190px;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .timer-pill {
@@ -1087,12 +1161,13 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 14px;
       background: var(--bg-inset);
       font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
     .timer-pill.urgent {
@@ -1334,8 +1409,8 @@
 
     .avatars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(min(122px, 100%), 1fr));
+      gap: 10px;
     }
 
     .avatar-card {
@@ -1350,6 +1425,7 @@
       background: var(--bg-surface-soft);
       border: 2px solid var(--border-subtle);
       transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+      min-width: 0;
     }
 
     .avatar-card:hover:not(.locked) {
@@ -1394,7 +1470,7 @@
 
     .achievements-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
       gap: 12px;
     }
 
@@ -1493,12 +1569,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .modal-head h3 {
       font-family: var(--font-display);
-      font-size: 1.4rem;
+      font-size: clamp(1.12rem, 4.5vw, 1.4rem);
+      line-height: 1.25;
+      min-width: 0;
     }
 
     .study-grid {
@@ -1577,15 +1656,273 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    @media (max-width: 600px) {
-      .app-shell { padding: 12px 12px 48px; }
-      .topbar { padding: 12px 14px; }
-      .surface-card { padding: 18px 16px; }
-      .choices-grid { gap: 10px; }
-      .choice-btn { padding: 15px 12px; font-size: 1.4rem; }
-      .result-stats { grid-template-columns: 1fr; }
-      .profile-form { grid-template-columns: 1fr; }
-      .study-grid { grid-template-columns: 1fr; }
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE & TABLET)
+       ===================================================================== */
+    @media (max-width: 680px) {
+      .app-shell {
+        padding: 12px 12px 52px;
+      }
+
+      .topbar {
+        padding: 12px 14px;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .brand-group {
+        flex: 1 1 100%;
+      }
+
+      .topbar-status {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .player-chip {
+        flex: 1 1 155px;
+        padding: 5px 12px 5px 5px;
+      }
+
+      .xp-mini-track {
+        width: 100%;
+        max-width: 120px;
+      }
+
+      .star-counter {
+        padding: 7px 11px;
+        font-size: 0.82rem;
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .nav-tabs {
+        gap: 5px;
+        padding: 5px;
+        margin-bottom: 16px;
+      }
+
+      .nav-tab {
+        flex-direction: column;
+        gap: 4px;
+        padding: 9px 6px;
+        font-size: 0.78rem;
+        line-height: 1.15;
+      }
+
+      .nav-badge {
+        font-size: 0.68rem;
+        padding: 1px 6px;
+      }
+
+      .surface-card {
+        padding: 16px 14px;
+        border-radius: 18px;
+      }
+
+      .trail-summary {
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .trail-actions {
+        width: 100%;
+      }
+
+      .trail-actions .btn {
+        width: 100%;
+      }
+
+      .stage-topbar {
+        gap: 8px;
+      }
+
+      .stage-meta {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .question-box {
+        padding: 16px 6px 14px;
+      }
+
+      .choices-grid {
+        gap: 10px;
+      }
+
+      .choice-btn {
+        padding: 15px 12px;
+        font-size: 1.42rem;
+      }
+
+      .type-answer-form {
+        max-width: 100%;
+      }
+
+      .quick-player-form {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-start-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .quick-start-row .mode-switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quick-start-btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .timer-pill {
+        font-size: 1.2rem;
+        padding: 6px 12px;
+      }
+
+      .timer-header .stage-meta {
+        width: auto;
+        order: 3;
+        flex: 1 1 100%;
+        justify-content: flex-start;
+      }
+
+      .profile-hero {
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .profile-avatar-lg {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+      }
+
+      .profile-form {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-stats-grid {
+        gap: 8px;
+      }
+
+      .profile-stats-grid .stat-tile {
+        padding: 10px 6px;
+      }
+
+      .profile-stats-grid .stat-tile-val {
+        font-size: 1.25rem;
+      }
+
+      .profile-stats-grid .stat-tile-lbl {
+        font-size: 0.72rem;
+        line-height: 1.2;
+      }
+
+      .result-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .result-stats .stat-tile {
+        padding: 10px 6px;
+      }
+
+      .result-stats .stat-tile-val {
+        font-size: 1.25rem;
+      }
+
+      .study-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+      }
+
+      .modal-dialog {
+        padding: 16px 14px;
+      }
+
+      .visual-hint-panel {
+        padding: 14px 12px;
+      }
+
+      .dot-row {
+        gap: 5px;
+        padding: 5px 8px;
+      }
+
+      .dot-cells {
+        gap: 4px;
+      }
+
+      .dot-cell {
+        width: 11px;
+        height: 11px;
+      }
+
+      .dot-row-label {
+        min-width: 20px;
+        font-size: 0.72rem;
+      }
+
+      .dot-row-sum {
+        min-width: 26px;
+        font-size: 0.74rem;
+        margin-left: 4px;
+      }
+
+      .rank-row {
+        gap: 8px;
+        padding: 10px;
+      }
+
+      .rank-avatar {
+        width: 32px;
+        height: 32px;
+      }
+
+      .toast-stack {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        font-size: 1.3rem;
+        border-radius: 12px;
+      }
+
+      .brand-text p {
+        font-size: 0.74rem;
+      }
+
+      .nav-tab {
+        font-size: 0.73rem;
+        padding: 8px 4px;
+      }
+
+      .scope-pill {
+        width: 100%;
+        text-align: center;
+      }
+
+      .result-stats {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -1840,7 +2177,7 @@
                 </div>
               </div>
 
-              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:18px;">
+              <div class="quick-player-form">
                 <div class="field-group">
                   <label for="quickPlayerNameInput">Jogador nesta rodada</label>
                   <input id="quickPlayerNameInput" class="text-input" type="text" maxlength="24" placeholder="Seu nome" />
@@ -1851,12 +2188,12 @@
                 </div>
               </div>
 
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <div class="quick-start-row">
                 <div class="mode-switch" role="group" aria-label="Formato de resposta no jogo rápido">
                   <button id="quickModeChoice" class="active" type="button">Opções (1–4)</button>
                   <button id="quickModeType" type="button">Digitar</button>
                 </div>
-                <button id="btnStartQuick" class="btn btn-gold" type="button" style="min-width: 190px;">
+                <button id="btnStartQuick" class="btn btn-gold quick-start-btn" type="button">
                   Começar 60s!
                 </button>
               </div>
@@ -1960,7 +2297,7 @@
               <div id="profileAvatarLg" class="profile-avatar-lg"></div>
               <div style="flex:1; min-width:0;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <h2 id="profileNameHeading" style="font-family:var(--font-display); font-size:1.45rem;">Estudante</h2>
+                  <h2 id="profileNameHeading" style="font-family:var(--font-display); font-size:clamp(1.18rem, 4.5vw, 1.45rem); line-height:1.2; overflow-wrap:anywhere;">Estudante</h2>
                   <span id="profileLevelBadge" class="level-pill">Nível 1</span>
                 </div>
                 <div id="profileTitleText" style="font-weight:700; color:var(--brand); font-size:0.9rem; margin-top:2px;">Aprendiz dos Números</div>
@@ -1982,7 +2319,7 @@
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px;">
+            <div class="profile-stats-grid">
               <div class="stat-tile" style="text-align:center;">
                 <div id="statTotalSolved" class="stat-tile-val">0</div>
                 <div class="stat-tile-lbl">Contas certas</div>

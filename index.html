@@ -2985,13 +2985,18 @@
         if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('choice-btn')) {
           document.activeElement.blur();
         }
+        if (choicesEl._unlockHover) {
+          choicesEl.removeEventListener('pointermove', choicesEl._unlockHover);
+        }
         choicesEl.classList.add('awaiting-move');
         const unlockHover = (e) => {
           if (e.pointerType === 'mouse') {
             choicesEl.classList.remove('awaiting-move');
             choicesEl.removeEventListener('pointermove', unlockHover);
+            choicesEl._unlockHover = null;
           }
         };
+        choicesEl._unlockHover = unlockHover;
         choicesEl.addEventListener('pointermove', unlockHover);
       }
 
@@ -3057,11 +3062,11 @@
         const fb = document.getElementById('practiceFeedback');
         fb.style.visibility = 'visible';
 
-        // Disable inputs; only mark buttons on mistake so correct clicks never linger highlighted
+        // Highlight the correct option with brand background; cleared cleanly on the next question
         document.querySelectorAll('#practiceChoices .choice-btn').forEach(b => {
           b.disabled = true;
           b.blur();
-          if (!isRight && Number(b.dataset.val) === correct) b.classList.add('is-correct');
+          if (Number(b.dataset.val) === correct) b.classList.add('is-correct');
         });
         document.getElementById('practiceTypeInput').disabled = true;
 
@@ -3360,7 +3365,7 @@
         document.querySelectorAll('#quickChoices .choice-btn').forEach(btn => {
           btn.disabled = true;
           btn.blur();
-          if (!isRight && Number(btn.dataset.val) === correct) btn.classList.add('is-correct');
+          if (Number(btn.dataset.val) === correct) btn.classList.add('is-correct');
         });
 
         const slot = document.getElementById('qEqSlot');
@@ -3389,7 +3394,7 @@
         updateQuickHud();
         setTimeout(() => {
           if (quickState.running) nextQuickQuestion();
-        }, isRight ? 160 : 380);
+        }, isRight ? 240 : 380);
       }
 
       function stopQuickGame(completedNaturally) {

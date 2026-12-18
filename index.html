@@ -835,13 +835,17 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       box-shadow: var(--shadow-sm);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
     }
 
-    .choice-btn:hover:not(:disabled) {
-      background: var(--bg-surface-hover);
-      border-color: var(--brand);
-      transform: translateY(-2px);
+    @media (hover: hover) and (pointer: fine) {
+      .choices-grid:not(.awaiting-move) .choice-btn:hover:not(:disabled) {
+        background: var(--bg-surface-hover);
+        border-color: var(--brand);
+        transform: translateY(-2px);
+      }
     }
 
     .choice-btn .key-hint {
@@ -2977,6 +2981,20 @@
         renderPracticeInputArea();
       }
 
+      function armFreshChoices(choicesEl) {
+        if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('choice-btn')) {
+          document.activeElement.blur();
+        }
+        choicesEl.classList.add('awaiting-move');
+        const unlockHover = (e) => {
+          if (e.pointerType === 'mouse') {
+            choicesEl.classList.remove('awaiting-move');
+            choicesEl.removeEventListener('pointermove', unlockHover);
+          }
+        };
+        choicesEl.addEventListener('pointermove', unlockHover);
+      }
+
       function renderPracticeInputArea() {
         const q = practice.questions[practice.index];
         const choicesEl = document.getElementById('practiceChoices');
@@ -2997,6 +3015,7 @@
             btn.addEventListener('click', () => submitPracticeAnswer(opt, btn));
             choicesEl.appendChild(btn);
           });
+          armFreshChoices(choicesEl);
         } else {
           choicesEl.style.display = 'none';
           typeForm.style.display = 'flex';
@@ -3030,14 +3049,19 @@
         const isRight = Number(value) === correct;
         practice.answered = true;
 
+        if (clickedBtn) clickedBtn.blur();
+        const choicesEl = document.getElementById('practiceChoices');
+        choicesEl.classList.add('awaiting-move');
+
         const slot = document.getElementById('eqResultSlot');
         const fb = document.getElementById('practiceFeedback');
         fb.style.visibility = 'visible';
 
-        // Disable inputs
+        // Disable inputs; only mark buttons on mistake so correct clicks never linger highlighted
         document.querySelectorAll('#practiceChoices .choice-btn').forEach(b => {
           b.disabled = true;
-          if (Number(b.dataset.val) === correct) b.classList.add('is-correct');
+          b.blur();
+          if (!isRight && Number(b.dataset.val) === correct) b.classList.add('is-correct');
         });
         document.getElementById('practiceTypeInput').disabled = true;
 
@@ -3083,7 +3107,7 @@
             if (practice.active && practice.answered && practice.index === currentIndex) {
               advancePractice();
             }
-          }, 850);
+          }, 550);
         }
       }
 
@@ -3201,6 +3225,7 @@
         hits: 0,
         attempts: 0,
         combo: 0,
+        locked: false,
         currentQ: { a: 2, b: 3 },
         playerName: 'Estudante',
         playerTurma: '5º Ano A'
@@ -3223,11 +3248,15 @@
       }
 
       function nextQuickQuestion() {
+        quickState.locked = false;
         let minA = 1, maxA = 10;
         if (quickState.scope === 'easy') { minA = 1; maxA = 5; }
         if (quickState.scope === 'hard') { minA = 6; maxA = 10; }
-        const a = minA + Math.floor(Math.random() * (maxA - minA + 1));
-        const b = 1 + Math.floor(Math.random() * 10);
+        let a, b;
+        do {
+          a = minA + Math.floor(Math.random() * (maxA - minA + 1));
+          b = 1 + Math.floor(Math.random() * 10);
+        } while (a === quickState.currentQ.a && b === quickState.currentQ.b);
         quickState.currentQ = { a, b };
 
         document.getElementById('qEqA').textContent = a;
@@ -3250,13 +3279,15 @@
             btn.className = 'choice-btn';
             btn.dataset.val = String(opt);
             btn.innerHTML = `<span class="key-hint">${i + 1}</span>${opt}`;
-            btn.addEventListener('click', () => handleQuickAnswer(opt));
+            btn.addEventListener('click', () => handleQuickAnswer(opt, btn));
             choicesEl.appendChild(btn);
           });
+          armFreshChoices(choicesEl);
         } else {
           choicesEl.style.display = 'none';
           typeForm.style.display = 'flex';
           typeInput.value = '';
+          typeInput.disabled = false;
           typeInput.focus();
         }
       }
@@ -3290,6 +3321,7 @@
         renderHeader();
 
         quickState.running = true;
+        quickState.locked = false;
         quickState.secondsLeft = 60;
         quickState.score = 0;
         quickState.hits = 0;
@@ -3313,12 +3345,23 @@
         }, 1000);
       }
 
-      function handleQuickAnswer(val) {
-        if (!quickState.running) return;
+      function handleQuickAnswer(val, clickedBtn = null) {
+        if (!quickState.running || quickState.locked) return;
+        quickState.locked = true;
+        if (clickedBtn) clickedBtn.blur();
+        const choicesEl = document.getElementById('quickChoices');
+        choicesEl.classList.add('awaiting-move');
+
         const { a, b } = quickState.currentQ;
         const correct = a * b;
         const isRight = Number(val) === correct;
         quickState.attempts++;
+
+        document.querySelectorAll('#quickChoices .choice-btn').forEach(btn => {
+          btn.disabled = true;
+          btn.blur();
+          if (!isRight && Number(btn.dataset.val) === correct) btn.classList.add('is-correct');
+        });
 
         const slot = document.getElementById('qEqSlot');
         if (isRight) {
@@ -3338,6 +3381,7 @@
           SFX.wrong();
           quickState.combo = 0;
           state.stats.currentStreak = 0;
+          if (clickedBtn) clickedBtn.classList.add('is-wrong');
           slot.textContent = correct;
           slot.className = 'eq-slot wrong';
         }
